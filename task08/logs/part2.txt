@@ -1,0 +1,186 @@
+===== ub1_overflow
+$ build/ub1_overflow-O0
+f(INT_MAX) = 1
+[exit 0]
+
+$ build/ub1_overflow-O2
+f(INT_MAX) = 1
+[exit 0]
+
+f:
+	mov	eax, 1
+	ret
+-- UBSan -O1
+$ build/ub1_overflow-ub-O1
+f(INT_MAX) = 1
+[exit 0]
+
+-- UBSan -O2
+$ build/ub1_overflow-ub-O2
+f(INT_MAX) = 1
+[exit 0]
+
+===== ub2_shift_neg
+$ build/ub2_shift_neg-O0
+g(-1) = -256
+[exit 0]
+
+$ build/ub2_shift_neg-O2
+g(-1) = -256
+[exit 0]
+
+g:
+	mov	eax, edi
+	sal	eax, 8
+	ret
+-- UBSan -O1
+$ build/ub2_shift_neg-ub-O1
+2_ub/ub2_shift_neg.c:2:51: runtime error: left shift of negative value -1
+    #0 0x62d4f37a7191 in g 2_ub/ub2_shift_neg.c:2
+    #1 0x62d4f37a71a3 in main 2_ub/ub2_shift_neg.c:3
+    #2 0x7107de82a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+[exit 1]
+
+-- UBSan -O2
+$ build/ub2_shift_neg-ub-O2
+2_ub/ub2_shift_neg.c:2:51: runtime error: left shift of negative value -1
+    #0 0x625975d91094 in g 2_ub/ub2_shift_neg.c:2
+    #1 0x625975d910b1 in main 2_ub/ub2_shift_neg.c:3
+    #2 0x7900f4a2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+[exit 1]
+
+===== ub3_shift64
+$ build/ub3_shift64-O0
+h(1) = 0
+[exit 0]
+
+$ build/ub3_shift64-O2
+h(1) = 0
+[exit 0]
+
+h:
+	xor	eax, eax
+	ret
+-- UBSan -O1
+$ build/ub3_shift64-ub-O1
+2_ub/ub3_shift64.c:3:57: runtime error: shift exponent 64 is too large for 64-bit type 'long unsigned int'
+    #0 0x6535c70b1166 in h 2_ub/ub3_shift64.c:3
+    #1 0x6535c70b117a in main 2_ub/ub3_shift64.c:4
+    #2 0x73d3a6a2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+[exit 1]
+
+-- UBSan -O2
+$ build/ub3_shift64-ub-O2
+2_ub/ub3_shift64.c:3:57: runtime error: shift exponent 64 is too large for 64-bit type 'long unsigned int'
+    #0 0x636eb05b207a in h 2_ub/ub3_shift64.c:3
+    #1 0x636eb05b208b in main 2_ub/ub3_shift64.c:4
+    #2 0x77c7b342a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+[exit 1]
+
+===== ub4_null
+$ build/ub4_null-O0
+[exit 139]
+
+$ build/ub4_null-O2
+[exit 139]
+
+get:
+	mov	eax, DWORD PTR [rdi]
+	ret
+-- UBSan -O1
+$ build/ub4_null-ub-O1
+2_ub/ub4_null.c:4:9: runtime error: load of null pointer of type 'int'
+    #0 0x584383cbf1b6 in get 2_ub/ub4_null.c:4
+    #1 0x584383cbf1db in main 2_ub/ub4_null.c:11
+    #2 0x72aa17a2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+[exit 1]
+
+-- UBSan -O2
+$ build/ub4_null-ub-O2
+2_ub/ub4_null.c:4:9: runtime error: load of null pointer of type 'int'
+    #0 0x5ee9e35261c1 in get 2_ub/ub4_null.c:4
+    #1 0x5ee9e352608e in main 2_ub/ub4_null.c:11
+    #2 0x7b8ab862a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+[exit 1]
+
+===== ub5_bounds
+$ build/ub5_bounds-O0
+contains(42) = 0
+[exit 0]
+
+$ build/ub5_bounds-O2
+contains(42) = 1
+[exit 0]
+
+contains:
+	mov	eax, 1
+	ret
+elements:
+0:
+1:
+2:
+3:
+4:
+-- UBSan -O1
+$ build/ub5_bounds-ub-O1
+2_ub/ub5_bounds.c:5:21: runtime error: index 10 out of bounds for type 'int [10]'
+    #0 0x58eb7e8261f6 in contains 2_ub/ub5_bounds.c:5
+    #1 0x58eb7e82629b in main 2_ub/ub5_bounds.c:8
+    #2 0x713debe2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+[exit 1]
+
+-- UBSan -O2
+$ build/ub5_bounds-ub-O2
+2_ub/ub5_bounds.c:5:21: runtime error: index 10 out of bounds for type 'int [10]'
+    #0 0x6349e458b27e in contains 2_ub/ub5_bounds.c:5
+    #1 0x6349e458b0d1 in main 2_ub/ub5_bounds.c:8
+    #2 0x7cb721c2a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+[exit 1]
+
+===== ub6_alias
+$ build/ub6_alias-O0
+foo = 10
+[exit 0]
+
+$ build/ub6_alias-O2
+foo = 5
+[exit 0]
+
+foo:
+	mov	eax, 10
+	mov	DWORD PTR [rdi], 5
+	mov	WORD PTR [rsi], ax
+	mov	eax, 5
+	ret
+-- UBSan -O1
+$ build/ub6_alias-ub-O1
+foo = 10
+[exit 0]
+
+-- UBSan -O2
+$ build/ub6_alias-ub-O2
+foo = 5
+[exit 0]
+
+===== ub7_uninit
+$ build/ub7_uninit-O0
+x = 0
+[exit 0]
+
+$ build/ub7_uninit-O2
+x = 1
+[exit 0]
+
+read_uninit:
+	mov	eax, 1
+	ret
+-- UBSan -O1
+$ build/ub7_uninit-ub-O1
+x = 1
+[exit 0]
+
+-- UBSan -O2
+$ build/ub7_uninit-ub-O2
+x = 1
+[exit 0]
+

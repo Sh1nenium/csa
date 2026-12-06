@@ -1,0 +1,45 @@
+===== lib без санитайзера
+$ build/vg-plain
+./run.sh: line 11: 27232 Aborted                    timeout 20 "$@" > $B/out 2>&1
+Fatal glibc error: malloc.c:2371 (sysmalloc): assertion failed: (old_top == initial_top (av) && old_size == 0) || ((unsigned long) (old_size) >= MINSIZE && prev_inuse (old_top) && ((unsigned long) old_end & (pagesize - 1)) == 0)
+[exit 134]
+
+===== lib с ASan
+$ build/vg-asan
+=================================================================
+==27236==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7621be9e0038 at pc 0x79e1c02c623a bp 0x7ffc143f1390 sp 0x7ffc143f1380
+WRITE of size 4 at 0x7621be9e0038 thread T0
+    #0 0x79e1c02c6239 in lib_sum 5_valgrind/lib.c:5
+    #1 0x555a5a9df1fa in main 5_valgrind/main.c:3
+    #2 0x79e1bf62a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #3 0x79e1bf62a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #4 0x555a5a9df124 in _start (/home/shine/work/projects/csa_tusur/task08/build/vg-asan+0x1124) (BuildId: 1c38e9d478dd21f9b9046805236585e855abc9ce)
+
+0x7621be9e0038 is located 0 bytes after 40-byte region [0x7621be9e0010,0x7621be9e0038)
+allocated by thread T0 here:
+    #0 0x79e1bfb2b60f in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:67
+[exit 1]
+
+===== ASan только в main, lib без
+$ build/vg-mainonly
+lib_sum(10) = 45
+[exit 0]
+
+===== цена (сумма 1e8)
+plain: 0.0270 s (sum 63750000000)
+asan:  0.0835 s (sum 63750000000)
+ubsan: 0.0647 s (sum 63750000000)
+===== valgrind lib
+$ valgrind -q --leak-check=full build/vg-plain
+==27296== Invalid write of size 4
+==27296==    at 0x486817A: lib_sum (lib.c:5)
+==27296==    by 0x400117A: main (main.c:3)
+==27296==  Address 0x4a97068 is 0 bytes after a block of size 40 alloc'd
+==27296==    at 0x4850858: malloc (vg_replace_malloc.c:447)
+==27296==    by 0x486815E: lib_sum (lib.c:3)
+==27296==    by 0x400117A: main (main.c:3)
+==27296== 
+lib_sum(10) = 45
+[exit 0]
+
+valgrind: 0.2825 s (sum 63750000000)

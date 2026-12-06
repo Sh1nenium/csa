@@ -1,0 +1,58 @@
+add_asm(2, 3) = 5, a+b = 5
+add_asm(-5, 3) = -2, a+b = -2
+add_asm(-7, -8) = -15, a+b = -15
+add_asm(100, -200) = -100, a+b = -100
+TSC: 2.688 ГГц (rdtsc/clock_gettime за 0.2 с); __rdtsc - asm = 20 тиков
+пустой цикл: 0.32 тика/итер, зависимые загрузки: 11.55 тика/итер
+подряд (min из 100): rdtsc 16, rdtscp 22, lfence+rdtsc 22 тиков
+-- add_asm
+add_asm:
+	mov	rax, rdi
+	add rsi, rax
+	ret
+-- add_c
+add_c:
+	lea	rax, [rdi+rsi]
+	ret
+-- two_nv
+two_nv:
+	rdtsc
+	mov	ecx, edx
+	mov	esi, eax
+	sal	rcx, 32
+	rdtsc
+	or	rcx, rsi
+	sal	rdx, 32
+	mov	eax, eax
+	or	rdx, rax
+	mov	rax, rcx
+	sub	rax, rdx
+	ret
+-- two_v
+two_v:
+	rdtsc
+	mov	ecx, edx
+	mov	esi, eax
+	rdtsc
+	sal	rcx, 32
+	sal	rdx, 32
+	mov	eax, eax
+	or	rcx, rsi
+	or	rdx, rax
+	mov	rax, rcx
+	sub	rax, rdx
+	ret
+-- mem_v
+mem_v:
+	rdtsc
+	sal	rdx, 32
+	mov	eax, eax
+	or	rax, rdx
+	ret
+-- mem_clb
+mem_clb:
+	rdtsc
+	sal	rdx, 32
+	mov	eax, eax
+	or	rax, rdx
+	ret

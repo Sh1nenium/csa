@@ -1,0 +1,95 @@
+===== LSan (gcc)
+$ build/leak
+
+=================================================================
+==27559==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 10 byte(s) in 1 object(s) allocated from:
+    #0 0x767f768197cf in malloc ../../../../src/libsanitizer/lsan/lsan_interceptors.cpp:74
+    #1 0x59b5d2f1615e in main 4_msan_lsan_tsan/leak.c:4
+    #2 0x767f7642a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #3 0x767f7642a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #4 0x59b5d2f16084 in _start (/home/shine/work/projects/csa_tusur/task08/build/leak+0x1084) (BuildId: 6fb92df317dc84c25630c9971ea2932c8de18e51)
+
+SUMMARY: LeakSanitizer: 10 byte(s) leaked in 1 allocation(s).
+[exit 23]
+
+===== ASan тоже ловит утечку
+$ build/leak-a
+
+=================================================================
+==27573==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 10 byte(s) in 1 object(s) allocated from:
+    #0 0x766b24f2b60f in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:67
+    #1 0x5f0545d701de in main 4_msan_lsan_tsan/leak.c:4
+    #2 0x766b24a2a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+[exit 1]
+
+===== TSan (g++)
+$ build/race
+==================
+WARNING: ThreadSanitizer: data race (pid=27591)
+  Write of size 1 at 0x555555558021 by thread T2:
+    #0 operator() 4_msan_lsan_tsan/race.cpp:8 (race+0x13bd) (BuildId: 5fb7312d64bf0f43f400c10bc6ff58fdfa3bb5d9)
+    #1 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/15/bits/invoke.h:63 (race+0x13bd)
+    #2 __invoke<main()::<lambda()> > /usr/include/c++/15/bits/invoke.h:98 (race+0x13bd)
+    #3 _M_invoke<0> /usr/include/c++/15/bits/std_thread.h:303 (race+0x13bd)
+    #4 operator() /usr/include/c++/15/bits/std_thread.h:310 (race+0x13bd)
+    #5 _M_run /usr/include/c++/15/bits/std_thread.h:255 (race+0x13bd)
+    #6 <null> <null> (libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+
+  Previous read of size 1 at 0x555555558021 by thread T1:
+    #0 operator() 4_msan_lsan_tsan/race.cpp:7 (race+0x13ed) (BuildId: 5fb7312d64bf0f43f400c10bc6ff58fdfa3bb5d9)
+    #1 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/15/bits/invoke.h:63 (race+0x13ed)
+    #2 __invoke<main()::<lambda()> > /usr/include/c++/15/bits/invoke.h:98 (race+0x13ed)
+    #3 _M_invoke<0> /usr/include/c++/15/bits/std_thread.h:303 (race+0x13ed)
+    #4 operator() /usr/include/c++/15/bits/std_thread.h:310 (race+0x13ed)
+    #5 _M_run /usr/include/c++/15/bits/std_thread.h:255 (race+0x13ed)
+    #6 <null> <null> (libstdc++.so.6+0xf5ef8) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+
+  Location is global 'ready' of size 1 at 0x555555558021 (race+0x4021)
+
+  Thread T2 (tid=27594, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1078 (libtsan.so.2+0x5cb02) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59 (libc.so.6+0x2a600) (BuildId: 9851d79b1f32e900a27f8d0a68e29d750303f0c6)
+
+  Thread T1 (tid=27593, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1078 (libtsan.so.2+0x5cb02) (BuildId: 66d37dc704b813df6c813b77217284deb43a0042)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xf5ff0) (BuildId: 3a7a8c6bd922e6314edb7a710fdc0293265c2c42)
+[exit 66]
+
+===== без TSan, 5 раз
+data = 42, done = 1
+data = 42, done = 1
+data = 42, done = 1
+data = 42, done = 1
+data = 42, done = 1
+===== uninit без MSan
+$ build/uninit
+[exit 0]
+
+===== MSan (clang -O0)
+$ build/uninit-m-O0
+==27651==WARNING: MemorySanitizer: use-of-uninitialized-value
+    #0 0x55f1e222c7af in main /home/shine/work/projects/csa_tusur/task08/4_msan_lsan_tsan/uninit.c:5:9
+    #1 0x7a137182a600 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:59:16
+    #2 0x7a137182a717 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #3 0x55f1e218f304 in _start (/home/shine/work/projects/csa_tusur/task08/build/uninit-m-O0+0x33304) (BuildId: 3ac326293d18af3fe8bc9d8725414471789ff91e)
+
+  Uninitialized value was created by an allocation of 'a' in the stack frame
+    #0 0x55f1e222c6c9 in main /home/shine/work/projects/csa_tusur/task08/4_msan_lsan_tsan/uninit.c:4:5
+
+SUMMARY: MemorySanitizer: use-of-uninitialized-value /home/shine/work/projects/csa_tusur/task08/4_msan_lsan_tsan/uninit.c:5:9 in main
+Exiting
+[exit 1]
+
+===== MSan (clang -O1)
+$ build/uninit-m-O1
+[exit 0]
+
+-- main при clang -O1 -fsanitize=memory:
+main:                                   # @main
+	xor	eax, eax
+	ret

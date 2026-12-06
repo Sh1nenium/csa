@@ -1,0 +1,44 @@
+half(-1) = 0, half_assume(-1) = -1
+-- half
+_Z4halfi:
+	mov	eax, edi
+	shr	eax, 31
+	add	eax, edi
+	sar	eax
+	ret
+-- half_assume
+_Z11half_assumei:
+	mov	eax, edi
+	sar	eax
+	ret
+===== aligned
+$ build/al
+0.000000
+[exit 0]
+
+$ build/al-ub
+0.000000
+[exit 0]
+
+===== unreachable
+$ build/unr
+sw(7) = 80, sw_checked(7) = -1
+[exit 0]
+
+-- sw
+sw:
+	lea	eax, 5[rdi+rdi*4]
+	add	eax, eax
+	ret
+-- sw_checked
+sw_checked:
+	lea	eax, 5[rdi+rdi*4]
+	mov	edx, -1
+	add	eax, eax
+	cmp	edi, 4
+	cmovnb	eax, edx
+	ret
+$ build/unr-ub
+7_contracts/unreachable.c:8:14: runtime error: execution reached an unreachable program point
+[exit 1]
+

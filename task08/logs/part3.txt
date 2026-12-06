@@ -1,0 +1,183 @@
+===== heap
+-- gcc -O0
+$ build/asan-heap-O0
+=================================================================
+==26959==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x6d0a3ede0028 at pc 0x5d94d296421f bp 0x7ffeb318f3a0 sp 0x7ffeb318f390
+WRITE of size 1 at 0x6d0a3ede0028 thread T0
+    #0 0x5d94d296421e in main 3_asan/heap.c:4
+    #1 0x70ea3fa2a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #2 0x70ea3fa2a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x5d94d2964104 in _start (/home/shine/work/projects/csa_tusur/task08/build/asan-heap-O0+0x1104) (BuildId: c52deabe2e2c927eeb92d1a508362d034a808c69)
+
+0x6d0a3ede0028 is located 8 bytes after 16-byte region [0x6d0a3ede0010,0x6d0a3ede0020)
+allocated by thread T0 here:
+    #0 0x70ea3ff2b60f in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:67
+    #1 0x5d94d29641de in main 3_asan/heap.c:3
+    #2 0x70ea3fa2a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #3 0x70ea3fa2a717 in __libc_start_main_impl ../csu/libc-start.c:360
+[exit 1]
+
+-- gcc -O1
+$ build/asan-heap-O1
+[exit 0]
+
+===== stack
+-- gcc -O0
+$ build/asan-stack-O0
+=================================================================
+==26985==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x74ca7f9f01c4 at pc 0x57814fdc5363 bp 0x7ffc6fd1dad0 sp 0x7ffc6fd1dac0
+READ of size 4 at 0x74ca7f9f01c4 thread T0
+    #0 0x57814fdc5362 in main 3_asan/stack.c:4
+    #1 0x78ca8182a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #2 0x78ca8182a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x57814fdc5124 in _start (/home/shine/work/projects/csa_tusur/task08/build/asan-stack-O0+0x1124) (BuildId: 7d2f7d447ceaeb4191694673120e135068cc366c)
+
+Address 0x74ca7f9f01c4 is located in stack of thread T0 at offset 452 in frame
+    #0 0x57814fdc51f8 in main 3_asan/stack.c:1
+
+  This frame has 1 object(s):
+    [48, 448) 'local' (line 3) <== Memory access at offset 452 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+[exit 1]
+
+-- gcc -O1
+$ build/asan-stack-O1
+[exit 0]
+
+===== global
+-- gcc -O0
+$ build/asan-global-O0
+=================================================================
+==27007==ERROR: AddressSanitizer: global-buffer-overflow on address 0x5ea3c4c03234 at pc 0x5ea3c4c0022b bp 0x7ffd8fe2f290 sp 0x7ffd8fe2f280
+READ of size 4 at 0x5ea3c4c03234 thread T0
+    #0 0x5ea3c4c0022a in main 3_asan/global.c:4
+    #1 0x726ea402a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #2 0x726ea402a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x5ea3c4c00104 in _start (/home/shine/work/projects/csa_tusur/task08/build/asan-global-O0+0x1104) (BuildId: 3572f9df8b19f6aa404decd4392e0ef85ed2c550)
+
+0x5ea3c4c03234 is located 4 bytes after global variable 'a' defined in '3_asan/global.c:1:5' (0x5ea3c4c030a0) of size 400
+SUMMARY: AddressSanitizer: global-buffer-overflow 3_asan/global.c:4 in main
+Shadow bytes around the buggy address:
+  0x5ea3c4c02f80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x5ea3c4c03000: 00 00 00 00 00 00 00 00 f9 f9 f9 f9 f9 f9 f9 f9
+  0x5ea3c4c03080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[exit 1]
+
+-- gcc -O1
+$ build/asan-global-O1
+=================================================================
+==27019==ERROR: AddressSanitizer: global-buffer-overflow on address 0x5af7b1b5c234 at pc 0x5af7b1b59217 bp 0x7ffe8ff81c80 sp 0x7ffe8ff81c70
+READ of size 4 at 0x5af7b1b5c234 thread T0
+    #0 0x5af7b1b59216 in main 3_asan/global.c:4
+    #1 0x73f37342a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #2 0x73f37342a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x5af7b1b59104 in _start (/home/shine/work/projects/csa_tusur/task08/build/asan-global-O1+0x1104) (BuildId: eef334c47af561f4af39bbad06532591b26ccbf0)
+
+0x5af7b1b5c234 is located 4 bytes after global variable 'a' defined in '3_asan/global.c:1:5' (0x5af7b1b5c0a0) of size 400
+SUMMARY: AddressSanitizer: global-buffer-overflow 3_asan/global.c:4 in main
+Shadow bytes around the buggy address:
+  0x5af7b1b5bf80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x5af7b1b5c000: 00 00 00 00 00 00 00 00 f9 f9 f9 f9 f9 f9 f9 f9
+  0x5af7b1b5c080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[exit 1]
+
+===== uaf
+-- gcc -O0
+$ build/asan-uaf-O0
+=================================================================
+==27031==ERROR: AddressSanitizer: heap-use-after-free on address 0x7acd04de0010 at pc 0x61618c2b0226 bp 0x7ffd5da21800 sp 0x7ffd5da217f0
+READ of size 4 at 0x7acd04de0010 thread T0
+    #0 0x61618c2b0225 in main 3_asan/uaf.c:5
+    #1 0x7e8d05a2a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #2 0x7e8d05a2a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x61618c2b0104 in _start (/home/shine/work/projects/csa_tusur/task08/build/asan-uaf-O0+0x1104) (BuildId: 185dfed7a152625efd25ce41d646d53c679e49b2)
+
+0x7acd04de0010 is located 0 bytes inside of 40-byte region [0x7acd04de0010,0x7acd04de0038)
+freed by thread T0 here:
+    #0 0x7e8d05f2a3ff in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:51
+    #1 0x61618c2b01ee in main 3_asan/uaf.c:4
+    #2 0x7e8d05a2a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #3 0x7e8d05a2a717 in __libc_start_main_impl ../csu/libc-start.c:360
+[exit 1]
+
+-- gcc -O1
+$ build/asan-uaf-O1
+=================================================================
+==27043==ERROR: AddressSanitizer: heap-use-after-free on address 0x7388e8de0010 at pc 0x5c38da158212 bp 0x7ffd0e50b090 sp 0x7ffd0e50b080
+READ of size 4 at 0x7388e8de0010 thread T0
+    #0 0x5c38da158211 in main 3_asan/uaf.c:5
+    #1 0x7748e9a2a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #2 0x7748e9a2a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x5c38da158104 in _start (/home/shine/work/projects/csa_tusur/task08/build/asan-uaf-O1+0x1104) (BuildId: 247cb6f0de205fc5e8ec50ed1e6e24fce061f083)
+
+0x7388e8de0010 is located 0 bytes inside of 40-byte region [0x7388e8de0010,0x7388e8de0038)
+freed by thread T0 here:
+    #0 0x7748e9f2a3ff in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:51
+    #1 0x5c38da1581ea in main 3_asan/uaf.c:4
+    #2 0x7748e9a2a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #3 0x7748e9a2a717 in __libc_start_main_impl ../csu/libc-start.c:360
+[exit 1]
+
+===== uar
+-- gcc -O0
+$ build/asan-uar-O0
+=================================================================
+==27055==ERROR: AddressSanitizer: stack-use-after-return on address 0x7721857f0030 at pc 0x646faec143ce bp 0x7fff11eb7500 sp 0x7fff11eb74f0
+READ of size 4 at 0x7721857f0030 thread T0
+    #0 0x646faec143cd in main 3_asan/uar.c:9
+    #1 0x7b218782a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #2 0x7b218782a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x646faec14184 in _start (/home/shine/work/projects/csa_tusur/task08/build/asan-uar-O0+0x1184) (BuildId: 3c7b10d4de7424b0d6bc4bc25d88630b7972bb3c)
+
+Address 0x7721857f0030 is located in stack of thread T0 at offset 48 in frame
+    #0 0x646faec14258 in bad 3_asan/uar.c:2
+
+  This frame has 2 object(s):
+    [48, 52) 'local' (line 3) <== Memory access at offset 48 is inside this variable
+    [64, 72) 'p' (line 4)
+[exit 1]
+
+-- gcc -O1
+$ build/asan-uar-O1
+=================================================================
+==27071==ERROR: AddressSanitizer: stack-use-after-return on address 0x746f51bf0030 at pc 0x58c0e65f23c8 bp 0x7ffd9f66cc70 sp 0x7ffd9f66cc60
+READ of size 4 at 0x746f51bf0030 thread T0
+    #0 0x58c0e65f23c7 in main 3_asan/uar.c:9
+    #1 0x786f53c2a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #2 0x786f53c2a717 in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x58c0e65f2184 in _start (/home/shine/work/projects/csa_tusur/task08/build/asan-uar-O1+0x1184) (BuildId: b5548de74c2f8dfb7be4c25e153e6c5461a56a0a)
+
+Address 0x746f51bf0030 is located in stack of thread T0 at offset 48 in frame
+    #0 0x58c0e65f2258 in bad 3_asan/uar.c:2
+
+  This frame has 2 object(s):
+    [48, 52) 'local' (line 3) <== Memory access at offset 48 is inside this variable
+    [64, 72) 'p' (line 4)
+[exit 1]
+
+-- uar с detect_stack_use_after_return=1 (gcc)
+$ build/asan-uar-O1
+=================================================================
+==27080==ERROR: AddressSanitizer: stack-use-after-return on address 0x749af67f0030 at pc 0x568fd738a3c8 bp 0x7ffc80016f20 sp 0x7ffc80016f10
+READ of size 4 at 0x749af67f0030 thread T0
+    #0 0x568fd738a3c7 in main 3_asan/uar.c:9
+    #1 0x789af882a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59
+    #2 0x789af882a717 in __libc_start_main_impl ../csu/libc-start.c:360
+[exit 1]
+
+-- clang uar=always
+$ build/asan-uar-clang
+=================================================================
+==27090==ERROR: AddressSanitizer: stack-use-after-return on address 0x79c7f6900020 at pc 0x574196ef2bc0 bp 0x7ffeca9051e0 sp 0x7ffeca9051d8
+READ of size 4 at 0x79c7f6900020 thread T0
+    #0 0x574196ef2bbf in main /home/shine/work/projects/csa_tusur/task08/3_asan/uar.c:9:20
+    #1 0x7dc7f8c2a600 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:59:16
+    #2 0x7dc7f8c2a717 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #3 0x574196e09364 in _start (/home/shine/work/projects/csa_tusur/task08/build/asan-uar-clang+0x2c364) (BuildId: fa2249e43592fc132571bebb596df03a873f20e7)
+
+[exit 1]
+
+-- без ASan, heap -O0
+$ build/heap-plain
+[exit 0]
+
