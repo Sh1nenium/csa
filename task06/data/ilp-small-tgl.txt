@@ -1,0 +1,7 @@
+sum k1         med   0.979  min   0.934  max   0.980 ns/el
+sum k2         med   0.479  min   0.468  max   0.493 ns/el
+sum k4         med   0.241  min   0.234  max   0.247 ns/el
+sum k8         med   0.122  min   0.119  max   0.126 ns/el
+poly horner    med   3.008  min   2.831  max   3.083 ns/el
+poly estrin    med   2.570  min   2.499  max   2.623 ns/el
+poly horner4   med   2.297  min   2.190  max   2.452 ns/el

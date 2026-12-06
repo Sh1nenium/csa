@@ -1,0 +1,14 @@
+
+ Performance counter stats for 'build/v1_fix --n 2048 --steps 200 --out /dev/null' (5 runs):
+
+       41835348495      task-clock:u                     #    1.000 CPUs utilized               ( +-  1.92% )
+      163685915072      cycles:u                         #    3.913 GHz                         ( +-  1.52% )
+       46214616055      instructions:u                   #    0.28  insn per cycle              ( +-  0.00% )
+        6155731392      branches:u                       #  147.142 M/sec                       ( +-  0.00% )
+        1369423497      branch-misses:u                  #   22.25% of all branches             ( +-  0.02% )
+        4703380723      cache-references:u               #  112.426 M/sec                       ( +-  0.04% )
+        3107073062      cache-misses:u                   #   66.06% of all cache refs           ( +-  0.96% )
+             12357      page-faults:u                    #  295.372 /sec                        ( +-  0.00% )
+
+            41.843 +- 0.801 seconds time elapsed  ( +-  1.92% )
+

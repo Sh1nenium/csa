@@ -1,0 +1,11 @@
+sum  k1      0.956 ns/el
+sum  k2      0.478 ns/el
+sum  k4      0.241 ns/el
+sum  k8      0.122 ns/el
+poly horner     7.175 ns/el, checksum=9877.8
+poly estrin     4.493 ns/el, checksum=9877.8
+poly horner4    4.906 ns/el, checksum=9877.8
+maxdiff horner/estrin = 4.76837e-07
+maxdiff horner/horner4 = 0
+sum diff k1/k8 = 0
+sink = 9877.8

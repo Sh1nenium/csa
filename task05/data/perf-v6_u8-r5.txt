@@ -1,0 +1,14 @@
+
+ Performance counter stats for 'build/v6_u8 --n 2048 --steps 200 --out /dev/null' (5 runs):
+
+        2868405209      task-clock:u                     #    1.000 CPUs utilized               ( +-  0.76% )
+       11016905649      cycles:u                         #    3.841 GHz                         ( +-  0.29% )
+       37993356011      instructions:u                   #    3.45  insn per cycle              ( +-  0.00% )
+        1965055812      branches:u                       #  685.069 M/sec                       ( +-  0.00% )
+           1957737      branch-misses:u                  #    0.10% of all branches             ( +-  0.60% )
+         129852243      cache-references:u               #   45.270 M/sec                       ( +-  0.07% )
+          38403241      cache-misses:u                   #   29.57% of all cache refs           ( +-  0.34% )
+              9282      page-faults:u                    #    3.236 K/sec                       ( +-  0.00% )
+
+            2.8692 +- 0.0220 seconds time elapsed  ( +-  0.77% )
+
