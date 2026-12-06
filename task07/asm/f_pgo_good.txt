@@ -1,0 +1,53 @@
+00000000000013b0 <sum_if>:
+    13b0:	endbr64
+    13b4:	mov    r8d,edx
+    13b7:	test   rsi,rsi
+    13ba:	je     114a <sum_if.cold>
+    13c0:	lea    rax,[rsi-0x1]
+    13c4:	cmp    rax,0x2
+    13c8:	jbe    1475 <sum_if+0xc5>
+    13ce:	movd   xmm7,edx
+    13d2:	mov    rdx,rsi
+    13d5:	pxor   xmm2,xmm2
+    13d9:	mov    rax,rdi
+    13dc:	shr    rdx,0x2
+    13e0:	pshufd xmm7,xmm7,0x0
+    13e5:	shl    rdx,0x4
+    13e9:	add    rdx,rdi
+    13ec:	nop    DWORD PTR [rax+0x0]
+    13f0:	movdqu xmm0,XMMWORD PTR [rax]
+    13f4:	movdqa xmm1,xmm7
+    13f8:	add    rax,0x10
+    13fc:	pcmpgtd xmm1,xmm0
+    1400:	movdqa xmm4,xmm0
+    1404:	movdqa xmm3,xmm0
+    1408:	psrad  xmm4,0x1f
+    140d:	punpckldq xmm3,xmm4
+    1411:	punpckhdq xmm0,xmm4
+    1415:	movdqa xmm5,xmm1
+    1419:	movdqa xmm6,xmm1
+    141d:	psrad  xmm5,0x1f
+    1422:	punpckldq xmm6,xmm5
+    1426:	punpckhdq xmm1,xmm5
+    142a:	pand   xmm3,xmm6
+    142e:	pand   xmm0,xmm1
+    1432:	paddq  xmm2,xmm3
+    1436:	paddq  xmm2,xmm0
+    143a:	cmp    rdx,rax
+    143d:	jne    13f0 <sum_if+0x40>
+    143f:	movdqa xmm0,xmm2
+    1443:	psrldq xmm0,0x8
+    1448:	paddq  xmm2,xmm0
+    144c:	movq   rax,xmm2
+    1451:	test   sil,0x3
+    1455:	je     1474 <sum_if+0xc4>
+    1457:	mov    rdx,rsi
+    145a:	and    rdx,0xfffffffffffffffc
+    145e:	movsxd rcx,DWORD PTR [rdi+rdx*4]
+    1462:	cmp    r8d,ecx
+    1465:	jle    146a <sum_if+0xba>
+    1467:	add    rax,rcx
+    146a:	add    rdx,0x1
+    146e:	cmp    rdx,rsi
+    1471:	jb     145e <sum_if+0xae>
+    1473:	ret

@@ -1,0 +1,13 @@
+seq,version,ns_per_call,miss_per_call
+const,switch,1.4352,0.0000
+const,fptr,1.8303,0.0000
+const,direct,3.1690,0.0000
+const,inline,0.9459,0.0000
+cycle,switch,2.1473,0.0012
+cycle,fptr,2.2769,0.0002
+cycle,direct,1.2449,0.0000
+cycle,inline,1.0054,0.0000
+random,switch,7.4545,0.8875
+random,fptr,7.3782,0.9042
+random,direct,1.2317,0.0000
+random,inline,0.9879,0.0000

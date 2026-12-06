@@ -1,0 +1,11 @@
+test,data,version,ns_per_el,miss_per_el,result
+lower,random_bytes,cmp,0.6207,0.0000,101176
+lower,random_bytes,table,0.3092,0.0000,101176
+lower,text,cmp,0.6200,0.0000,613948
+lower,text,table,0.3128,0.0000,613948
+orders,random,branch,4.0582,0.4973,12345920879
+orders,random,split,2.5660,0.0000,12345920879
+inc,random,if,0.4826,0.0000,499394
+inc,random,arith,0.4998,0.0000,499394
+zero,random,if,0.4953,0.0000,12264806
+zero,random,arith,0.5213,0.0000,12264806

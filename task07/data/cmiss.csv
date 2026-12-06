@@ -1,0 +1,9 @@
+0,cycles:u,287313396
+0,branch-misses:u,4765599
+0,task-clock:u,73464805
+50,cycles:u,557258976
+50,branch-misses:u,14729860
+50,task-clock:u,140270352
+100,cycles:u,299247754
+100,branch-misses:u,4762240
+100,task-clock:u,77534136

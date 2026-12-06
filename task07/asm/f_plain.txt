@@ -1,0 +1,21 @@
+00000000000015d0 <sum_if>:
+    15d0:	endbr64
+    15d4:	mov    rax,rsi
+    15d7:	mov    esi,edx
+    15d9:	test   rax,rax
+    15dc:	je     1620 <sum_if+0x50>
+    15de:	lea    r8,[rdi+rax*4]
+    15e2:	xor    edx,edx
+    15e4:	nop    WORD PTR [rax+rax*1+0x0]
+    15ea:	data16 cs nop WORD PTR [rax+rax*1+0x0]
+    15f5:	data16 cs nop WORD PTR [rax+rax*1+0x0]
+    1600:	movsxd rax,DWORD PTR [rdi]
+    1603:	mov    rcx,rax
+    1606:	add    rax,rdx
+    1609:	cmp    ecx,esi
+    160b:	cmovl  rdx,rax
+    160f:	add    rdi,0x4
+    1613:	cmp    rdi,r8
+    1616:	jne    1600 <sum_if+0x30>
+    1618:	mov    rax,rdx
+    161b:	ret
