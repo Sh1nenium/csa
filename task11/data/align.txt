@@ -1,0 +1,22 @@
+== ymm
+A          sizeof  8 alignof  4
+B          sizeof 24 alignof  8
+B2         sizeof 16 alignof  8
+C          sizeof 16 alignof  8
+P          sizeof  9 alignof  1
+L          sizeof 64 alignof 64
+     16 КБ: выровн. 0.0433 нс/эл, +4 Б 0.0563, x1.30
+    256 КБ: выровн. 0.0571 нс/эл, +4 Б 0.0743, x1.30
+   4096 КБ: выровн. 0.0966 нс/эл, +4 Б 0.0967, x1.00
+ 262144 КБ: выровн. 0.4518 нс/эл, +4 Б 0.4395, x0.97
+== zmm
+A          sizeof  8 alignof  4
+B          sizeof 24 alignof  8
+B2         sizeof 16 alignof  8
+C          sizeof 16 alignof  8
+P          sizeof  9 alignof  1
+L          sizeof 64 alignof 64
+     16 КБ: выровн. 0.0406 нс/эл, +4 Б 0.0520, x1.28
+    256 КБ: выровн. 0.0847 нс/эл, +4 Б 0.0852, x1.01
+   4096 КБ: выровн. 0.1183 нс/эл, +4 Б 0.1275, x1.08
+ 262144 КБ: выровн. 0.4372 нс/эл, +4 Б 0.4239, x0.97
