@@ -1,0 +1,7 @@
+== ASan + UBSan + LSan
+ок, проверок: 2896112
+== valgrind
+ок, проверок: 2896112
+  total heap usage: 101,049 allocs, 101,049 frees, 7,663,240 bytes allocated
+All heap blocks were freed -- no leaks are possible
+ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
