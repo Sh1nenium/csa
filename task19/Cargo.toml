@@ -1,0 +1,26 @@
+[package]
+name = "sgemm"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+criterion = { version = "0.8", features = ["html_reports"] }
+matrixmultiply = "0.3"  # только для бенча
+gemm = { version = "0.19", features = ["x86-v4"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = 1
+
+[profile.bench]
+inherits = "release"
+
+[[bench]]
+name = "gemm"
+harness = false
