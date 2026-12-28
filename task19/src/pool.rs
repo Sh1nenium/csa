@@ -1,7 +1,8 @@
 //! потоки на ядрах, спин + futex
 use std::cell::UnsafeCell;
-use std::sync::Arc;
+use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering::*};
+use std::sync::{Arc, OnceLock};
 use std::thread::JoinHandle;
 
 /// кэш-линия(64) x2 = 128
@@ -86,17 +87,50 @@ pub struct Pool {
 }
 
 /// сперва ядра, потом гипертреды
+fn order(cpus: &[usize], core: impl Fn(usize) -> String) -> (Vec<usize>, usize) {
+    let mut seen = HashMap::new();
+    let mut v: Vec<_> = cpus
+        .iter()
+        .map(|&c| {
+            let k = seen.entry(core(c)).or_insert(0);
+            *k += 1;
+            (*k, c)
+        })
+        .collect();
+    v.sort();
+    (v.iter().map(|x| x.1).collect(), seen.len())
+}
+
+/// номера cpu по порядку и число ядер
+fn topology() -> &'static (Vec<usize>, usize) {
+    static T: OnceLock<(Vec<usize>, usize)> = OnceLock::new();
+    T.get_or_init(|| {
+        let cpus: Vec<usize> = unsafe {
+            let mut s: libc::cpu_set_t = std::mem::zeroed();
+            libc::sched_getaffinity(0, size_of_val(&s), &mut s);
+            (0..libc::CPU_SETSIZE as usize)
+                .filter(|&c| libc::CPU_ISSET(c, &s))
+                .collect()
+        };
+        order(&cpus, |c| {
+            let p = format!("/sys/devices/system/cpu/cpu{c}/topology/thread_siblings_list");
+            std::fs::read_to_string(p).unwrap_or(c.to_string())
+        })
+    })
+}
+
+pub fn cores() -> usize {
+    topology().1.max(1)
+}
+
 fn pin(t: usize) {
-    let cpus = std::thread::available_parallelism().map_or(1, |x| x.get());
-    let cores = cpus.div_ceil(2);
-    let cpu = if t < cores {
-        2 * t
-    } else {
-        2 * (t - cores) + 1
-    };
+    let cpus = &topology().0;
+    if cpus.is_empty() {
+        return;
+    }
     unsafe {
         let mut s: libc::cpu_set_t = std::mem::zeroed();
-        libc::CPU_SET(cpu, &mut s);
+        libc::CPU_SET(cpus[t % cpus.len()], &mut s);
         libc::sched_setaffinity(0, size_of_val(&s), &s);
     }
 }
@@ -104,6 +138,7 @@ fn pin(t: usize) {
 impl Pool {
     /// главный поток тоже считает
     pub fn new(threads: usize) -> Self {
+        topology();
         let sh = Arc::new(Shared {
             epoch: Pad::default(),
             left: Pad::default(),
@@ -162,4 +197,12 @@ impl Drop for Pool {
             let _ = h.join();
         }
     }
+}
+
+#[test]
+fn pin_order() {
+    let near = order(&[0, 1, 2, 3, 4, 5], |c| (c / 2).to_string());
+    let far = order(&[0, 1, 2, 3, 4, 5], |c| (c % 3).to_string());
+    assert_eq!(near, (vec![0, 2, 4, 1, 3, 5], 3));
+    assert_eq!(far, (vec![0, 1, 2, 3, 4, 5], 3));
 }

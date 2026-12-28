@@ -30,7 +30,7 @@ fn mul(n: usize, a: &[f32], b: &[f32], c: &mut [f32]) {
     #[cfg(target_feature = "avx512f")]
     {
         // 1 поток на ядро
-        let cores = std::thread::available_parallelism().map_or(1, |x| x.get().div_ceil(2));
+        let cores = sgemm::pool::cores();
         let t = std::env::var("SGEMM_THREADS")
             .ok()
             .and_then(|x| x.parse().ok())
