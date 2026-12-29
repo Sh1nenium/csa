@@ -1,0 +1,40 @@
+n=1 reps=15
+sum_f32:   scalar=0.000000 s  avx2=0.000000 s  values=-0.395407 / -0.395407  PASS
+sum_u32:   scalar=0.000000 s  avx2=0.000000 s  values=723471715 / 723471715  PASS
+argmin:    scalar=0.000000 s  avx2=0.000000 s  index=0 / 0  PASS
+Note: ускорение зависит от размера массива и кэша.
+n=7 reps=15
+sum_f32:   scalar=0.000000 s  avx2=0.000000 s  values=-0.838041 / -0.838041  PASS
+sum_u32:   scalar=0.000000 s  avx2=0.000000 s  values=3960149176 / 3960149176  PASS
+argmin:    scalar=0.000000 s  avx2=0.000000 s  index=5 / 5  PASS
+Note: ускорение зависит от размера массива и кэша.
+n=8 reps=15
+sum_f32:   scalar=0.000000 s  avx2=0.000000 s  values=-1.648676 / -1.648677  PASS
+sum_u32:   scalar=0.000000 s  avx2=0.000000 s  values=356330741 / 356330741  PASS
+argmin:    scalar=0.000000 s  avx2=0.000000 s  index=5 / 5  PASS
+Note: ускорение зависит от размера массива и кэша.
+n=1023 reps=15
+sum_f32:   scalar=0.000001 s  avx2=0.000000 s  values=-28.794695 / -28.794706  PASS
+sum_u32:   scalar=0.000000 s  avx2=0.000000 s  values=4128839766 / 4128839766  PASS
+argmin:    scalar=0.000001 s  avx2=0.000000 s  index=810 / 810  PASS
+Note: ускорение зависит от размера массива и кэша.
+n=1024 reps=15
+sum_f32:   scalar=0.000001 s  avx2=0.000000 s  values=-29.083349 / -29.083363  PASS
+sum_u32:   scalar=0.000000 s  avx2=0.000000 s  values=4001723235 / 4001723235  PASS
+argmin:    scalar=0.000001 s  avx2=0.000000 s  index=810 / 810  PASS
+Note: ускорение зависит от размера массива и кэша.
+n=1025 reps=15
+sum_f32:   scalar=0.000001 s  avx2=0.000000 s  values=-28.927723 / -28.927736  PASS
+sum_u32:   scalar=0.000000 s  avx2=0.000000 s  values=20645710 / 20645710  PASS
+argmin:    scalar=0.000001 s  avx2=0.000000 s  index=810 / 810  PASS
+Note: ускорение зависит от размера массива и кэша.
+n=1048576 reps=15
+sum_f32:   scalar=0.001338 s  avx2=0.000093 s  values=594.802856 / 594.825745  PASS
+sum_u32:   scalar=0.000536 s  avx2=0.000126 s  values=4026296384 / 4026296384  PASS
+argmin:    scalar=0.000845 s  avx2=0.000092 s  index=532934 / 532934  PASS
+Note: ускорение зависит от размера массива и кэша.
+n=10000000 reps=15
+sum_f32:   scalar=0.012239 s  avx2=0.003119 s  values=-762.989075 / -763.014221  PASS
+sum_u32:   scalar=0.006328 s  avx2=0.003086 s  values=832583116 / 832583116  PASS
+argmin:    scalar=0.008040 s  avx2=0.003234 s  index=9515755 / 9515755  PASS
+Note: ускорение зависит от размера массива и кэша.
