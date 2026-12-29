@@ -1,0 +1,14 @@
+mode=omp threads=1 n=1048576 terms=10 median=0.014199 s speed=73.85 Melem/s max_abs_err=1.377e-07
+mode=omp threads=2 n=1048576 terms=10 median=0.008639 s speed=121.37 Melem/s max_abs_err=1.377e-07
+mode=omp threads=4 n=1048576 terms=10 median=0.005825 s speed=180.01 Melem/s max_abs_err=1.377e-07
+mode=omp threads=6 n=1048576 terms=10 median=0.004941 s speed=212.21 Melem/s max_abs_err=1.377e-07
+mode=omp threads=8 n=1048576 terms=10 median=0.004815 s speed=217.79 Melem/s max_abs_err=1.377e-07
+mode=omp threads=12 n=1048576 terms=10 median=0.004915 s speed=213.32 Melem/s max_abs_err=1.377e-07
+mode=omp threads=16 n=1048576 terms=10 median=0.004562 s speed=229.87 Melem/s max_abs_err=1.377e-07
+mode=omp_avx2 threads=1 n=1048576 terms=10 median=0.002691 s speed=389.63 Melem/s max_abs_err=1.377e-07
+mode=omp_avx2 threads=2 n=1048576 terms=10 median=0.001415 s speed=741.03 Melem/s max_abs_err=1.377e-07
+mode=omp_avx2 threads=4 n=1048576 terms=10 median=0.001057 s speed=991.76 Melem/s max_abs_err=1.377e-07
+mode=omp_avx2 threads=6 n=1048576 terms=10 median=0.000974 s speed=1076.71 Melem/s max_abs_err=1.377e-07
+mode=omp_avx2 threads=8 n=1048576 terms=10 median=0.000858 s speed=1221.59 Melem/s max_abs_err=1.377e-07
+mode=omp_avx2 threads=12 n=1048576 terms=10 median=0.000879 s speed=1192.49 Melem/s max_abs_err=1.377e-07
+mode=omp_avx2 threads=16 n=1048576 terms=10 median=0.000990 s speed=1058.97 Melem/s max_abs_err=1.377e-07

@@ -1,0 +1,5 @@
+sinx.c:14:23: missed: couldn't vectorize loop
+sinx.c:14:23: missed: not vectorized: unsupported control flow in loop.
+sinx.c:14:23: optimized:  loop versioned for vectorization because of possible aliasing
+sinx.c:14:23: optimized: loop vectorized using 16 byte vectors
+sinx.c:14:23: optimized: loop vectorized using 32 byte vectors

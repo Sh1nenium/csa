@@ -1,0 +1,14 @@
+== avx2-i32x8
+mode=foreach n=1048576 terms=10 mean=0.010743 s melems=97.61 max_abs_err=1.377e-07
+mode=interleaved n=1048576 terms=10 mean=0.011446 s melems=91.61 max_abs_err=1.377e-07
+mode=blocked n=1048576 terms=10 mean=0.011916 s melems=88.00 max_abs_err=1.377e-07
+mode=foreach n=1000003 terms=10 mean=0.009811 s melems=101.92 max_abs_err=1.377e-07
+mode=interleaved n=1000003 terms=10 mean=0.010412 s melems=96.04 max_abs_err=1.377e-07
+mode=blocked n=1000003 terms=10 mean=0.011277 s melems=88.68 max_abs_err=1.377e-07
+== avx512skx-x16
+mode=foreach n=1048576 terms=10 mean=0.009298 s melems=112.78 max_abs_err=1.377e-07
+mode=interleaved n=1048576 terms=10 mean=0.010051 s melems=104.32 max_abs_err=1.377e-07
+mode=blocked n=1048576 terms=10 mean=0.011496 s melems=91.21 max_abs_err=1.377e-07
+mode=foreach n=1000003 terms=10 mean=0.009179 s melems=108.95 max_abs_err=1.377e-07
+mode=interleaved n=1000003 terms=10 mean=0.009830 s melems=101.73 max_abs_err=1.377e-07
+mode=blocked n=1000003 terms=10 mean=0.009922 s melems=100.79 max_abs_err=1.377e-07
