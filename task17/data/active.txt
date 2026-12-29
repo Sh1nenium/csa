@@ -1,0 +1,1 @@
+mode=omp threads=12 n=1048576 terms=10 median=0.017943 s speed=58.44 Melem/s max_abs_err=1.377e-07

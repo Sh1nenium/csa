@@ -1,0 +1,38 @@
+== sum1
+.L5:
+	vaddss	(%rdi), %xmm0, %xmm0
+	addq	$8, %rdi
+	vaddss	-4(%rdi), %xmm0, %xmm0
+	cmpq	%rdi, %rax
+	jne	.L5
+Total Cycles:      808
+IPC:               0.62
+Block RThroughput: 1.2
+== sum4
+.L24:
+	vaddss	(%rax), %xmm0, %xmm0
+	vaddss	4(%rax), %xmm3, %xmm3
+	addq	$16, %rax
+	vaddss	-8(%rax), %xmm2, %xmm2
+	vaddss	-4(%rax), %xmm1, %xmm1
+	cmpq	%rax, %rcx
+	jne	.L24
+Total Cycles:      409
+IPC:               1.71
+Block RThroughput: 2.0
+== sum8
+.L33:
+	vaddss	(%rax), %xmm0, %xmm0
+	vaddss	4(%rax), %xmm1, %xmm1
+	addq	$32, %rax
+	vaddss	-24(%rax), %xmm7, %xmm7
+	vaddss	-20(%rax), %xmm6, %xmm6
+	vaddss	-16(%rax), %xmm5, %xmm5
+	vaddss	-12(%rax), %xmm4, %xmm4
+	vaddss	-8(%rax), %xmm3, %xmm3
+	vaddss	-4(%rax), %xmm2, %xmm2
+	cmpq	%rax, %rcx
+	jne	.L33
+Total Cycles:      411
+IPC:               2.68
+Block RThroughput: 4.0

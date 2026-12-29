@@ -1,0 +1,14 @@
+n=8192      acc=1  0.000011 s 1.300 ns/el checksum=-1 PASS
+n=8192      acc=2  0.000005 s 0.614 ns/el checksum=-1 PASS
+n=8192      acc=4  0.000003 s 0.317 ns/el checksum=-1 PASS
+n=8192      acc=8  0.000001 s 0.182 ns/el checksum=-1 PASS
+n=8192      acc=16 0.000002 s 0.195 ns/el checksum=-1 PASS
+n=10000000  acc=1  0.013780 s 1.378 ns/el checksum=-1 PASS
+n=10000000  acc=2  0.008131 s 0.813 ns/el checksum=-1 PASS
+n=10000000  acc=4  0.007627 s 0.763 ns/el checksum=-1 PASS
+n=10000000  acc=8  0.006901 s 0.690 ns/el checksum=-1 PASS
+n=10000000  acc=16 0.006521 s 0.652 ns/el checksum=-1 PASS
+ mode=scalar threads=1 n=1048576 terms=10 median=0.028931 s speed=36.24 Melem/s max_abs_err=1.377e-07
+ mode=unroll4 threads=1 n=1048576 terms=10 median=0.026136 s speed=40.12 Melem/s max_abs_err=1.377e-07
+--ftz mode=scalar threads=1 n=1048576 terms=10 median=0.017516 s speed=59.86 Melem/s max_abs_err=1.377e-07
+--ftz mode=unroll4 threads=1 n=1048576 terms=10 median=0.015154 s speed=69.19 Melem/s max_abs_err=1.377e-07
