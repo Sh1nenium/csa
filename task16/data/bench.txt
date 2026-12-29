@@ -1,0 +1,14 @@
+x=-2000000 count_lt: scalar=0.000961 s avx2=0.000190 s count=0/0 PASS
+x=-2000000 compress: scalar=0.000658 s avx2=0.000536 s kept=0/0 PASS
+x=0 count_lt: scalar=0.000919 s avx2=0.000268 s count=524703/524703 PASS
+x=0 compress: scalar=0.006236 s avx2=0.000619 s kept=524703/524703 PASS
+x=2000000 count_lt: scalar=0.001062 s avx2=0.000153 s count=1048576/1048576 PASS
+x=2000000 compress: scalar=0.001153 s avx2=0.000518 s kept=1048576/1048576 PASS
+argmin: scalar=0.000889 s avx2=0.000166 s index=509436/509436 PASS
+x=-2000000 count_lt: scalar=0.000064 s avx2=0.000008 s count=0/0 PASS
+x=-2000000 compress: scalar=0.000043 s avx2=0.000030 s kept=0/0 PASS
+x=0 count_lt: scalar=0.000072 s avx2=0.000006 s count=50034/50034 PASS
+x=0 compress: scalar=0.000419 s avx2=0.000028 s kept=50034/50034 PASS
+x=2000000 count_lt: scalar=0.000055 s avx2=0.000004 s count=100000/100000 PASS
+x=2000000 compress: scalar=0.000047 s avx2=0.000022 s kept=100000/100000 PASS
+argmin: scalar=0.000076 s avx2=0.000014 s index=40495/40495 PASS
